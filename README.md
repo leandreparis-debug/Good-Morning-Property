@@ -12,7 +12,7 @@ _Captures réalisées avec des données fictives._
 
 ## Fonctionnement en 5 lignes
 
-1. **Du mardi au lundi 10 h** (heure de Paris), chacun saisit jusqu'à **5 sujets** priorisés et
+1. **Du mardi au lundi 11 h** (heure de Paris), chacun saisit jusqu'à **5 sujets** priorisés et
    tagués (info, échange, décision, alerte) et ses **visites et déplacements** de la semaine.
 2. Avant la réunion, chacun ne voit que ses saisies ; tout le monde voit **qui a rempli** ; seul le
    **responsable** voit le contenu de tous.

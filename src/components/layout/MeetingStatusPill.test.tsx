@@ -5,8 +5,8 @@ import { MeetingStatusPill, meetingStatusLabel } from "./MeetingStatusPill";
 
 describe("meetingStatusLabel", () => {
   it.each([
-    ["Wednesday", "2026-11-25T12:00:00Z", "Saisie ouverte jusqu'à lundi 10:00"],
-    ["Monday 07:45 Paris", "2026-11-30T06:45:00Z", "Fermeture dans 2 h 15"],
+    ["Wednesday", "2026-11-25T12:00:00Z", "Saisie ouverte jusqu'à lundi 11:00"],
+    ["Monday 08:45 Paris", "2026-11-30T07:45:00Z", "Fermeture dans 2 h 15"],
     ["Monday 11:00 Paris", "2026-11-30T10:00:00Z", "Saisie fermée : place à la réunion"],
   ])("%s", (_label, iso, expected) => {
     const now = new Date(iso);
@@ -19,7 +19,7 @@ describe("MeetingStatusPill", () => {
     const now = new Date("2026-11-25T12:00:00Z");
     render(<MeetingStatusPill phase={getMeetingPhase(now)} now={now} />);
     expect(screen.getByTestId("meeting-status")).toHaveTextContent(
-      "Saisie ouverte jusqu'à lundi 10:00",
+      "Saisie ouverte jusqu'à lundi 11:00",
     );
   });
 });

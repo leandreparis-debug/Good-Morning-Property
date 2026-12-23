@@ -6,7 +6,7 @@ topics never came up. The app enforces short preparation and limited speaking ti
 
 ## Product rules
 
-- **Entry window: Tuesday → Monday 10 am (Europe/Paris).** Each member enters up to
+- **Entry window: Tuesday → Monday 11 am (Europe/Paris).** Each member enters up to
   **5 topics** for the next Monday, each with a **priority 1–5** and **one tag**:
   Pour info, Pour échange, Pour décision, Pour alerte. They also enter their **visits and
   trips** for the coming week (date, place, purpose).

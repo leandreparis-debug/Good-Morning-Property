@@ -33,7 +33,7 @@ erDiagram
   MEETINGS {
     uuid id PK
     date meeting_date "unique, Monday"
-    timestamptz entry_deadline "Monday 10:00 Paris"
+    timestamptz entry_deadline "Monday 11:00 Paris"
     timestamptz created_at
   }
   TOPICS {
@@ -73,7 +73,7 @@ erDiagram
 | One **responsable** at most                                                   | partial unique index `members_single_lead_idx` (23505)                                                                 | B, Team screen                   |
 | At least one active **animateur**                                             | trigger `members_keep_one_facilitator` (P0001, hint `last_facilitator`)                                                | B, middleware                    |
 | A meeting is on a Monday, one per date                                        | `check (extract(isodow …) = 1)`, `unique (meeting_date)`                                                               | C                                |
-| Entry closes at the stored deadline (Monday 10:00 Paris)                      | RLS (`private.is_entry_open`) + trigger `*_entry_open` for a readable error (P0001, hint `entry_closed`)               | C computes the deadline          |
+| Entry closes at the stored deadline (Monday 11:00 Paris)                      | RLS (`private.is_entry_open`) + trigger `*_entry_open` for a readable error (P0001, hint `entry_closed`)               | C computes the deadline          |
 | 5 topics max per member and meeting                                           | trigger `topics_max_five` (P0001, hint `topics_max_five`), with an advisory lock                                       | D                                |
 | Priority 1–5, unique per member and meeting                                   | `check`, constraint `topics_member_priority_unique` **deferrable initially deferred** (swap in one transaction)        | D                                |
 | Reordering rewrites all priorities in one transaction                         | `public.reorder_topics(meeting_id, ordered_ids)` (security invoker: own topics only, all of them, before the deadline) | D (`reorderTopics`)              |

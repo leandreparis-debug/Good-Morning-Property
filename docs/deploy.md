@@ -99,7 +99,7 @@ NEXT_PUBLIC_APP_URL="https://<ton-domaine>" NEXT_PUBLIC_SUPABASE_URL="https://<r
 
 - Chaque membre ouvre son lien une fois et arrive sur « Mes sujets ».
 - Chacun saisit au moins un sujet (et une visite) ; la préparation affiche « n/5 ont rempli ».
-- Répétition de réunion **sur l'écran de la salle** (le lundi après 10:00, ou attends la date
+- Répétition de réunion **sur l'écran de la salle** (le lundi après 11:00, ou attends la date
   limite) : cocher les présents, lancer la roue, faire un tour complet, **vérifier le son** à la
   fin du timer (le clic sur « Lancer la roue » débloque l'audio du navigateur), +1/+2/+4 min,
   pause, raccourcis clavier, tour des visites, « Bonne semaine ! ».

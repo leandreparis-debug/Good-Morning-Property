@@ -76,3 +76,10 @@ At the user's request, Claude did the go-live: Supabase project `good-morning-pr
 6 migrations, no seed), Vercel project `good-morning-property` (team Carrefour Property, `main`,
 Node 22, Vercel Authentication off), first animateur created with the bootstrap script.
 Production: <https://good-morning-property.vercel.app>. Still to do by hand: disable sign-ups.
+
+## Entry deadline moved to 11:00 (2026-12-23)
+
+At the user's request the entry window now closes on Monday at **11:00** Paris
+(`ENTRY_DEADLINE_HOUR` in `src/lib/meetingCalendar.ts`), the time the meeting starts: the
+Réunion screen opens at 11:00. Tests, seed and docs follow; existing open meetings updated in
+production.

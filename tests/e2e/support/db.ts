@@ -58,7 +58,7 @@ export async function setMemberActive(email: string, isActive: boolean): Promise
   if (error) throw error;
 }
 
-/** Creates the meeting of `meetingDate` if needed (deadline: Monday 10:00 Paris) and returns its id. */
+/** Creates the meeting of `meetingDate` if needed (deadline: Monday 11:00 Paris) and returns its id. */
 export async function ensureMeeting(meetingDate: string): Promise<string> {
   const { getEntryDeadline } = await import("../../../src/lib/meetingCalendar");
   const admin = adminClient();
