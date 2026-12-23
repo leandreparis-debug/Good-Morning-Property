@@ -17,8 +17,8 @@ describe("getCurrentMeetingDate", () => {
     ["Tuesday 00:00 Paris → next Monday", "2026-11-30T23:00:00Z", "2026-12-07"],
     ["Monday 23:59:59 Paris → that Monday", "2026-11-30T22:59:59Z", "2026-11-30"],
     ["Monday 00:00 Paris → that Monday", "2026-11-29T23:00:00Z", "2026-11-30"],
-    ["Monday 09:59:59 Paris", "2026-11-30T08:59:59Z", "2026-11-30"],
-    ["Monday 10:00:00 Paris", "2026-11-30T09:00:00Z", "2026-11-30"],
+    ["Monday 10:59:59 Paris", "2026-11-30T09:59:59Z", "2026-11-30"],
+    ["Monday 11:00:00 Paris", "2026-11-30T10:00:00Z", "2026-11-30"],
     ["Wednesday", "2026-11-25T12:00:00Z", "2026-11-30"],
     ["Sunday 23:30 Paris", "2026-11-29T22:30:00Z", "2026-11-30"],
     ["Sunday 23:30 UTC is already Monday in Paris", "2026-11-29T23:30:00Z", "2026-11-30"],
@@ -33,17 +33,17 @@ describe("getCurrentMeetingDate", () => {
 
 describe("getEntryDeadline", () => {
   it.each([
-    ["winter: 10:00 Paris = 09:00 UTC", "2026-11-30", "2026-11-30T09:00:00.000Z"],
-    ["the day after the winter switch (25/10/2026)", "2026-10-26", "2026-10-26T09:00:00.000Z"],
+    ["winter: 11:00 Paris = 10:00 UTC", "2026-11-30", "2026-11-30T10:00:00.000Z"],
+    ["the day after the winter switch (25/10/2026)", "2026-10-26", "2026-10-26T10:00:00.000Z"],
     [
       "summer: the day after the summer switch (28/03/2027)",
       "2027-03-29",
-      "2027-03-29T08:00:00.000Z",
+      "2027-03-29T09:00:00.000Z",
     ],
     [
       "the Monday before the winter switch (still summer)",
       "2026-10-19",
-      "2026-10-19T08:00:00.000Z",
+      "2026-10-19T09:00:00.000Z",
     ],
   ])("%s", (_label, meeting, expected) => {
     expect(getEntryDeadline(meeting).toISOString()).toBe(expected);
@@ -102,13 +102,13 @@ describe("getMeetingPhase", () => {
     expect(phase.opensAt.toISOString()).toBe("2026-11-30T23:00:00.000Z");
   });
 
-  it("Monday 09:59:59: meeting day, still open for one second", () => {
-    const phase = getMeetingPhase(at("2026-11-30T08:59:59Z"));
+  it("Monday 10:59:59: meeting day, still open for one second", () => {
+    const phase = getMeetingPhase(at("2026-11-30T09:59:59Z"));
     expect(phase).toMatchObject({ phase: "meeting-day", entryOpen: true, timeLeftMs: 1000 });
   });
 
-  it("Monday 10:00:00: closed", () => {
-    expect(getMeetingPhase(at("2026-11-30T09:00:00Z"))).toMatchObject({
+  it("Monday 11:00:00: closed", () => {
+    expect(getMeetingPhase(at("2026-11-30T10:00:00Z"))).toMatchObject({
       meetingDate: "2026-11-30",
       phase: "meeting-day",
       entryOpen: false,
@@ -128,7 +128,7 @@ describe("getMeetingPhase", () => {
       meetingDate: "2026-11-30",
       phase: "collecting",
       entryOpen: true,
-      timeLeftMs: 13 * 3_600_000,
+      timeLeftMs: 14 * 3_600_000,
     });
   });
 });
@@ -147,19 +147,19 @@ describe("formatDeadlineFr", () => {
   const deadline = getEntryDeadline("2026-11-30");
 
   it.each([
-    ["more than 24 h before", "2026-11-25T12:00:00Z", "lundi 10:00"],
-    ["2 h 15 before", "2026-11-30T06:45:00Z", "dans 2 h 15"],
-    ["exactly 3 h before", "2026-11-30T06:00:00Z", "dans 3 h"],
-    ["45 min before", "2026-11-30T08:15:00Z", "dans 45 min"],
-    ["30 s before (rounded up)", "2026-11-30T08:59:30Z", "dans 1 min"],
-    ["after", "2026-11-30T09:00:00Z", "maintenant"],
+    ["more than 24 h before", "2026-11-25T12:00:00Z", "lundi 11:00"],
+    ["2 h 15 before", "2026-11-30T07:45:00Z", "dans 2 h 15"],
+    ["exactly 3 h before", "2026-11-30T07:00:00Z", "dans 3 h"],
+    ["45 min before", "2026-11-30T09:15:00Z", "dans 45 min"],
+    ["30 s before (rounded up)", "2026-11-30T09:59:30Z", "dans 1 min"],
+    ["after", "2026-11-30T10:00:00Z", "maintenant"],
   ])("%s", (_label, now, expected) => {
     expect(formatDeadlineFr(deadline, at(now))).toBe(expected);
   });
 
   it("shows Paris time in summer", () => {
     expect(formatDeadlineFr(getEntryDeadline("2027-03-29"), at("2027-03-24T12:00:00Z"))).toBe(
-      "lundi 10:00",
+      "lundi 11:00",
     );
   });
 });

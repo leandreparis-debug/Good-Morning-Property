@@ -12,7 +12,7 @@ export function meetingStatusLabel(phase: MeetingPhase, now: Date): string {
 }
 
 /**
- * Header pill: « Saisie ouverte jusqu'à lundi 10:00 », « Fermeture dans 2 h 15 »,
+ * Header pill: « Saisie ouverte jusqu'à lundi 11:00 », « Fermeture dans 2 h 15 »,
  * « Saisie fermée : place à la réunion ». Colour dot + text (never the colour alone).
  */
 export function MeetingStatusPill({ phase, now }: { phase: MeetingPhase; now: Date }) {

@@ -7,7 +7,7 @@
 --   1 = animateur (facilitator), 2 = responsable (lead), 3 to 5 = members.
 -- Their auth accounts exist, so you can sign in locally with a magic link
 -- (emails land in the local mail catcher, see docs/local-dev.md).
--- One meeting next Monday, entry open until Monday 10:00 Paris time,
+-- One meeting next Monday, entry open until Monday 11:00 Paris time,
 -- 0 to 5 topics per member (every tag used) and a few visits.
 
 -- -----------------------------------------------------------------------------
@@ -68,14 +68,14 @@ values
    'membre5@example.test', 'Membre Démo 5', 'MD5', 'ink', false, false);
 
 -- -----------------------------------------------------------------------------
--- Next Monday's meeting (strictly after today, Paris time); entry closes Monday 10:00 Paris.
+-- Next Monday's meeting (strictly after today, Paris time); entry closes Monday 11:00 Paris.
 -- -----------------------------------------------------------------------------
 
 insert into public.meetings (id, meeting_date, entry_deadline)
 select
   '00000000-0000-4000-c000-000000000001',
   next_monday,
-  (next_monday + time '10:00') at time zone 'Europe/Paris'
+  (next_monday + time '11:00') at time zone 'Europe/Paris'
 from (
   select (date_trunc('week', now() at time zone 'Europe/Paris')::date + 7) as next_monday
 ) as d;

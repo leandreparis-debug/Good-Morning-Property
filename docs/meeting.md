@@ -1,8 +1,8 @@
 # Meeting mode (`/reunion`)
 
 Projected on the meeting room screen (designed for 1920×1080, readable at 4 m: `projection`
-sizes), driven by an **animateur** only. Before Monday 10:00 the screen only says « La réunion
-s'ouvre lundi à 10:00 » — on purpose: the others' content is not readable before the deadline
+sizes), driven by an **animateur** only. Before Monday 11:00 the screen only says « La réunion
+s'ouvre lundi à 11:00 » — on purpose: the others' content is not readable before the deadline
 (RLS). There is no sync between screens: everything happens on the projected one.
 
 ## Steps
@@ -46,5 +46,5 @@ the database.**
   `speakingTimer` (countdown, added minutes, pause, overtime, reload from saved state),
   `meetingState` (transitions, restore).
 - Playwright (`reunion.*.spec.ts`, `turns.closed.spec.ts`, simulated browser clock):
-  non-animateur refused, closed before 10:00, attendance and wheel, order kept on reload,
+  non-animateur refused, closed before 11:00, attendance and wheel, order kept on reload,
   overtime at 10:00, +2 min pushes the alert back, pause, keyboard shortcuts, visits round, end.

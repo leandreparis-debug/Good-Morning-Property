@@ -33,7 +33,7 @@ export default async function MeetingPage() {
         </div>
         <Card variant="veiled" className="flex max-w-xl items-center gap-4">
           <CalendarClock aria-hidden className="size-7 shrink-0" />
-          <p className="text-card-title font-semibold">La réunion s&apos;ouvre lundi à 10:00.</p>
+          <p className="text-card-title font-semibold">La réunion s&apos;ouvre lundi à 11:00.</p>
         </Card>
       </div>
     );

@@ -8,7 +8,7 @@ import { APP_TIME_ZONE } from "./dates";
  *
  * - The current meeting is the next Monday; on a Monday (00:00–23:59) it is that day's meeting.
  * - Entry opens on the Tuesday 00:00 after the previous meeting and closes on the meeting
- *   Monday at 10:00. From Tuesday 00:00 on, the next meeting becomes current.
+ *   Monday at 11:00. From Tuesday 00:00 on, the next meeting becomes current.
  * - Bank holidays are out of scope.
  */
 
@@ -46,7 +46,10 @@ export function getCurrentMeetingDate(now: Date): IsoDate {
   return toIsoDate(monday);
 }
 
-/** End of the entry window: the meeting Monday at 10:00, Paris time. */
+/** Hour (Paris) at which entry closes on the meeting Monday. */
+export const ENTRY_DEADLINE_HOUR = 11;
+
+/** End of the entry window: the meeting Monday at 11:00, Paris time. */
 export function getEntryDeadline(meetingDate: IsoDate): Date {
   const monday = parisMidnight(meetingDate);
   return new Date(
@@ -54,7 +57,7 @@ export function getEntryDeadline(meetingDate: IsoDate): Date {
       monday.getFullYear(),
       monday.getMonth(),
       monday.getDate(),
-      10,
+      ENTRY_DEADLINE_HOUR,
       0,
       0,
       APP_TIME_ZONE,
@@ -83,7 +86,7 @@ export interface MeetingPhase {
   meetingDate: IsoDate;
   /** `meeting-day` on the Monday of the meeting (00:00–23:59), `collecting` otherwise. */
   phase: "collecting" | "meeting-day";
-  /** True until the deadline (Monday 10:00). */
+  /** True until the deadline (Monday 11:00). */
   entryOpen: boolean;
   deadline: Date;
   opensAt: Date;
@@ -120,7 +123,7 @@ const HOUR = 3_600_000;
 const MINUTE = 60_000;
 
 /**
- * « lundi 10:00 », or « dans 2 h 15 » / « dans 45 min » when less than 24 h remain.
+ * « lundi 11:00 », or « dans 2 h 15 » / « dans 45 min » when less than 24 h remain.
  * « maintenant » once the deadline is reached.
  */
 export function formatDeadlineFr(deadline: Date, now: Date): string {

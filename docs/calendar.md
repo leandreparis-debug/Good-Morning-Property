@@ -9,11 +9,11 @@ as a parameter: no hidden clock. Bank holidays are out of scope.
 | Moment (Paris)               | Current meeting             | Entry                             |
 | ---------------------------- | --------------------------- | --------------------------------- |
 | Tuesday 00:00 → Sunday 23:59 | next Monday                 | open                              |
-| Monday 00:00 → 09:59:59      | that Monday (`meeting-day`) | open                              |
-| Monday 10:00 → 23:59         | that Monday (`meeting-day`) | **closed** — time for the meeting |
+| Monday 00:00 → 10:59:59      | that Monday (`meeting-day`) | open                              |
+| Monday 11:00 → 23:59         | that Monday (`meeting-day`) | **closed** — time for the meeting |
 | Tuesday 00:00                | the following Monday        | open again                        |
 
-The deadline (Monday 10:00 Paris) is 09:00 UTC in winter and 08:00 UTC in summer. It is
+The deadline (Monday 11:00 Paris, `ENTRY_DEADLINE_HOUR`) is 10:00 UTC in winter and 09:00 UTC in summer. It is
 computed by the app and **stored** in `meetings.entry_deadline`; the database (RLS, triggers)
 only compares `now()` with that stored value.
 
@@ -22,12 +22,12 @@ only compares `now()` with that stored value.
 | Function                          | Returns                                                                                           |
 | --------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `getCurrentMeetingDate(now)`      | `YYYY-MM-DD` of the current meeting (a Monday)                                                    |
-| `getEntryDeadline(date)`          | the Monday at 10:00 Paris, as a `Date`                                                            |
+| `getEntryDeadline(date)`          | the Monday at 11:00 Paris, as a `Date`                                                            |
 | `getEntryOpensAt(date)`           | the previous Tuesday at 00:00 Paris                                                               |
 | `getMeetingWeek(date)`            | `{ start, end, days }`, Monday → Sunday                                                           |
 | `getMeetingPhase(now)`            | `{ meetingDate, phase: "collecting" \| "meeting-day", entryOpen, deadline, opensAt, timeLeftMs }` |
 | `formatMeetingDateFr(date)`       | « lundi 30 novembre », « mardi 1er décembre »                                                     |
-| `formatDeadlineFr(deadline, now)` | « lundi 10:00 », or « dans 2 h 15 » / « dans 45 min » under 24 h                                  |
+| `formatDeadlineFr(deadline, now)` | « lundi 11:00 », or « dans 2 h 15 » / « dans 45 min » under 24 h                                  |
 
 ## Server
 
@@ -41,13 +41,13 @@ only compares `now()` with that stored value.
 
 ## Header pill
 
-`MeetingStatusPill` (signed-in members): « Saisie ouverte jusqu'à lundi 10:00 »,
+`MeetingStatusPill` (signed-in members): « Saisie ouverte jusqu'à lundi 11:00 »,
 « Fermeture dans 2 h 15 » (under 24 h), « Saisie fermée : place à la réunion ».
 A coloured dot (meadow / sun / ink) doubles the text, never replaces it.
 
 ## Tests
 
-- Vitest `meetingCalendar.test.ts`: Tuesday 00:00, Monday 09:59:59 / 10:00:00, Monday 23:59,
+- Vitest `meetingCalendar.test.ts`: Tuesday 00:00, Monday 10:59:59 / 11:00:00, Monday 23:59,
   Sunday evening, winter switch (25/10/2026), summer switch (28/03/2027), new year
   (Tuesday 29/12/2026 → Monday 04/01/2027). `clock.test.ts`: `APP_FAKE_NOW` ignored in production.
 - Integration (`pnpm test:integration`, local stack): concurrent calls create one meeting.
