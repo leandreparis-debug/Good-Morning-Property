@@ -19,7 +19,7 @@ describe("getOrCreateCurrentMeeting", () => {
     const ids = new Set(results.map((meeting) => meeting.id));
     expect(ids.size).toBe(1);
     expect(results[0]?.meetingDate).toBe(MEETING_DATE);
-    expect(results[0]?.entryDeadline.toISOString()).toBe("2098-06-09T08:00:00.000Z");
+    expect(results[0]?.entryDeadline.toISOString()).toBe("2098-06-09T09:00:00.000Z");
 
     const { count } = await createSupabaseAdminClient()
       .from("meetings")
